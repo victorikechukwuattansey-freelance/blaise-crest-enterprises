@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf7ef;
+  --color-sand: #f1ead9;
+  --color-leaf: #1f7a4d;
+  --color-leaf-dark: #145c38;
+  --color-leaf-deep: #0d4228;
+  --color-lime: #a9d96b;
+  --color-lime-soft: #e4f0d2;
+  --color-tomato: #e0533d;
+  --color-ink: #1c2b23;
+  --color-ink-soft: #5c6b61;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1eb855;
+  --font-display: "Trebuchet MS", Verdana, sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  @apply bg-cream text-ink font-body antialiased;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+@layer components {
+  .nav-link {
+    @apply rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition hover:bg-sand hover:text-ink;
+  }
+
+  .nav-link[aria-current="page"] {
+    @apply bg-leaf text-cream hover:bg-leaf hover:text-cream;
+  }
+
+  .wa-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp font-semibold text-leaf-deep transition hover:bg-whatsapp-dark;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-leaf);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details > summary::after {
+  content: "▾";
+  float: right;
+  color: var(--color-ink-soft);
+  transition: transform 0.2s ease;
+}
+
+details[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
